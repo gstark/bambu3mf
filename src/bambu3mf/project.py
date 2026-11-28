@@ -39,7 +39,6 @@ BambuStudio compatibility notes (discovered empirically):
 import re
 import warnings
 import zipfile
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 import lib3mf
@@ -52,23 +51,7 @@ BAMBU_NAMESPACE = 'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021"'
 BAMBU_3MF_VERSION = "1"
 DEFAULT_BED_SIZE = (256, 256)
 
-_FALLBACK_VERSION = "02.05.00.66"
-_VERSION_INC_PATH = Path(__file__).resolve().parents[4] / "version.inc"
-
-
-def _parse_version_inc(path):
-    """Extract SLIC3R_VERSION from a CMake version.inc file."""
-    try:
-        text = Path(path).read_text()
-    except OSError:
-        return None
-    match = re.search(r'set\(SLIC3R_VERSION\s+"([^"]+)"\)', text)
-    return match.group(1) if match else None
-
-
-BAMBU_APPLICATION = "BambuStudio-{}".format(
-    _parse_version_inc(_VERSION_INC_PATH) or _FALLBACK_VERSION
-)
+BAMBU_APPLICATION = "BambuStudio-02.05.00.66"
 
 
 class BambuProject:

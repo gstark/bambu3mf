@@ -21,7 +21,10 @@ Quick start::
     project.save("output.3mf")
 """
 
+from importlib.metadata import version
+
 from bambu3mf.plate import Plate
 from bambu3mf.project import BambuProject
 
+__version__ = version("bambu3mf")
 __all__ = ["BambuProject", "Plate"]

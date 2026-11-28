@@ -10,6 +10,8 @@ pip install bambu3mf
 
 Requires Python 3.10+ and [lib3mf](https://github.com/3MFConsortium/lib3mf).
 
+lib3mf publishes wheels only for Linux x86_64, macOS, and Windows x86_64. On other platforms, such as Linux on ARM, `pip install` fails.
+
 ## Quick Start
 
 ```python
